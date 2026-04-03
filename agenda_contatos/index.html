@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+    <header>
+        <h1>LOGIN</h1>
+    </header>
+    <section>
+        <!-- Cole isso antes do </form> -->
+<p id="msg-erro" style="color:red; display:none;"></p>
+
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const erro = params.get('erro');
+    const msg = document.getElementById('msg-erro');
+    if (erro === 'email_nao_encontrado') {
+        msg.style.display = 'block';
+        msg.textContent = '❌ Email não cadastrado.';
+    } else if (erro === 'senha_incorreta') {
+        msg.style.display = 'block';
+        msg.textContent = '❌ Senha incorreta.';
+    }
+</script>
+        <form action="autenticar.php" method="post">
+            <label for="email">Email</label>
+            <input type="email" name="email" id="idemail">
+            <label for="senha">Senha</label>
+            <input type="password" name="password">
+            <input type="submit" value="Entrar">
+            <a href="">Esqueci a senha</a><br>
+            <a href="cadastrar.html">Cadastrar</a>
+        </form>
+    </section>
+</body>
+</html>

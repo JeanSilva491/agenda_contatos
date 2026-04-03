@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>LOGIN</h1>
+    </header>
+    <section>    
+        <form action="cadastrar.php" method="post">
+        <label for="email">Email:</label>
+        <input type="email" name="email" placeholder="Insira seu email">
+
+        <label for="senha">Senha</label>
+        <input type="password" name="senha" placeholder="Insira sua senha">
+
+        <label for="confirmacao_senha">Confirmação da Senha</label>
+        <input type="password" name="confirmacao_senha" placeholder="Insira a senha novamente">
+
+        <input type="submit" value="Cadastrar">
+  
+    </form>
+    </section>
+    
+<p id="mensagem-erro" style="color: red; display: none;">
+    ❌ As senhas não são iguais. Tente novamente.
+</p>
+
+<script>
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('erro') === 'senhas_diferentes') {
+        document.getElementById('mensagem-erro').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
